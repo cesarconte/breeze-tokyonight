@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera TokyoNight.colors (Plasma) y TokyoNight.colorscheme (Konsole).
+"""Genera Breeze-TokyoNight.colors (Plasma) y Breeze-TokyoNight.colorscheme (Konsole).
 
 Parte de /usr/share/color-schemes/BreezeDark.colors (KDE Breeze,
 LGPL-2.1-or-later) y sustituye su paleta por la de Tokyo Night tal y
@@ -15,8 +15,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT_COLORS = ROOT / "theme" / "TokyoNight.colors"
-OUT_KONSOLE = ROOT / "theme" / "konsole" / "TokyoNight.colorscheme"
+OUT_COLORS = ROOT / "theme" / "Breeze-TokyoNight.colors"
+OUT_KONSOLE = ROOT / "theme" / "konsole" / "Breeze-TokyoNight.colorscheme"
 
 
 def rgb(hex_color: str) -> tuple[int, int, int]:
@@ -149,9 +149,9 @@ def generate_colorscheme(src: Path) -> str:
             in_general = section == "General"
             out.append(raw)
             if in_general:
-                out.append("ColorScheme=TokyoNight")
-                out.append("Name=Tokyo Night")
-                out.append("Name[es]=Tokyo Night")
+                out.append("ColorScheme=Breeze-TokyoNight")
+                out.append("Name=Breeze-TokyoNight")
+                out.append("Name[es]=Breeze-TokyoNight")
                 seen_scheme_name = True
             continue
         if not line or line.startswith("#"):
@@ -229,7 +229,7 @@ def generate_konsole() -> str:
         f"Color={fmt(P['dark_foreground'])}",
         "",
         "[General]",
-        "Description=Tokyo Night",
+        "Description=Breeze-TokyoNight",
         "Opacity=1",
         "Wallpaper=",
         "",

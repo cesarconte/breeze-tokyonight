@@ -2,7 +2,7 @@
 
 Esquema de colores para KDE Plasma 6 derivado de **Breeze Dark** sustituyendo su paleta por la de **Tokyo Night** tal y como la distribuye Omarchy 4.6 (`themes/tokyo-night/colors.toml`). Pensado para conseguir en CachyOS/KDE el mismo aspecto cromático que el tema Tokyo Night de Omarchy, manteniendo intacta la estructura visual de Breeze (widgets, Plasma, decoraciones).
 
-El repositorio se llama `breeze-tokyonight`, igual que el esquema se instala como `TokyoNight.colors` y aparece en Preferencias del sistema como **«Tokyo Night»**.
+El repositorio se llama `breeze-tokyonight`, el esquema se instala como `Breeze-TokyoNight.colors` y aparece en Preferencias del sistema como **«Breeze-TokyoNight»**.
 
 ## Qué incluye —y qué no hace falta—
 
@@ -14,7 +14,7 @@ Un esquema `.colors` de KDE es suficiente para casi todo, porque en Plasma los c
 | Plasma (panel, applets, notificaciones, lanzador) | Sí | El tema de escritorio Breeze colorea sus SVG con los roles del esquema; no hace falta un tema de escritorio propio. |
 | Decoraciones de ventana (KWin/Breeze) | Sí | Sección `[WM]` del esquema. |
 | **GTK 3/4** | Sí, sin tema GTK propio | Ver «GTK» más abajo: lo tiñe el propio mecanismo de kde-gtk-config. |
-| Konsole | Sí, archivo aparte | `TokyoNight.colorscheme` (el esquema de Plasma no cambia la terminal). |
+| Konsole | Sí, archivo aparte | `Breeze-TokyoNight.colorscheme` (el esquema de Plasma no cambia la terminal). |
 | Fuentes, iconos, fondo de pantalla, splash/login | No | Son piezas independientes en Preferencias; este tema no las toca (se mantienen Breeze). |
 
 ### GTK: por qué basta el esquema
@@ -74,8 +74,8 @@ breeze-tokyonight/
 ├── tools/
 │   └── generate.py          # regenera los temas desde BreezeDark + paleta Omarchy
 └── theme/
-    ├── TokyoNight.colors                       # esquema Plasma/KDE
-    └── konsole/TokyoNight.colorscheme          # esquema Konsole
+    ├── Breeze-TokyoNight.colors                # esquema Plasma/KDE
+    └── konsole/Breeze-TokyoNight.colorscheme   # esquema Konsole
 ```
 
 ## Instalación
@@ -88,12 +88,12 @@ breeze-tokyonight/
 
 Copia:
 
-- `TokyoNight.colors` → `~/.local/share/color-schemes/`
-- `TokyoNight.colorscheme` → `~/.local/share/konsole/`
+- `Breeze-TokyoNight.colors` → `~/.local/share/color-schemes/`
+- `Breeze-TokyoNight.colorscheme` → `~/.local/share/konsole/`
 
-y aplica el esquema con `plasma-apply-colorscheme TokyoNight`, lo que además regenera los `colors.css` de GTK. Para Konsole hay que elegir «Tokyo Night» en el perfil (Apariencia > Esquema de colores), o usar `--konsole` para escribir `ColorScheme=TokyoNight` en el perfil por defecto (`[Appearance]`, igual que hace la GUI; con copia `<perfil>.bak-breeze-tokyonight` —ojo: `UiSettings/ColorScheme` en `konsolerc` no manda sobre el perfil). Las pestañas de Konsole ya abiertas no se actualizan hasta abrir una nueva.
+y aplica el esquema con `plasma-apply-colorscheme Breeze-TokyoNight`, lo que además regenera los `colors.css` de GTK. Para Konsole hay que elegir «Breeze-TokyoNight» en el perfil (Apariencia > Esquema de colores), o usar `--konsole` para escribir `ColorScheme=Breeze-TokyoNight` en el perfil por defecto (`[Appearance]`, igual que hace la GUI; con copia `<perfil>.bak-breeze-tokyonight` —ojo: `UiSettings/ColorScheme` en `konsolerc` no manda sobre el perfil). Las pestañas de Konsole ya abiertas no se actualizan hasta abrir una nueva.
 
-> Si ya tenías un `TokyoNight.colors` de otro paquete (p. ej. de KDE Store), la instalación lo sobrescribe en tu carpeta local y la desinstalación lo elimina.
+> Si ya tenías un `Breeze-TokyoNight.colors` de otro paquete (p. ej. de KDE Store), la instalación lo sobrescribe en tu carpeta local y la desinstalación lo elimina.
 
 ## Desinstalación
 
@@ -107,7 +107,7 @@ y aplica el esquema con `plasma-apply-colorscheme TokyoNight`, lo que además re
 ```bash
 plasma-apply-colorscheme --list-schemes | grep -i tokyo
 grep theme_selected_bg_color_breeze ~/.config/gtk-3.0/colors.css   # debe salir #7aa2f7
-kreadconfig6 --file kdeglobals --group General --key ColorScheme # TokyoNight
+kreadconfig6 --file kdeglobals --group General --key ColorScheme # Breeze-TokyoNight
 ```
 
 ## Regenerar desde un BreezeDark distinto

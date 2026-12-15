@@ -2,8 +2,8 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SCHEME_SRC="${SCRIPT_DIR}/theme/TokyoNight.colors"
-KONSOLE_SRC="${SCRIPT_DIR}/theme/konsole/TokyoNight.colorscheme"
+SCHEME_SRC="${SCRIPT_DIR}/theme/Breeze-TokyoNight.colors"
+KONSOLE_SRC="${SCRIPT_DIR}/theme/konsole/Breeze-TokyoNight.colorscheme"
 DATA_DIR="${XDG_DATA_HOME:-${HOME}/.local/share}"
 SCHEME_DST_DIR="${DATA_DIR}/color-schemes"
 KONSOLE_DST_DIR="${DATA_DIR}/konsole"
@@ -15,10 +15,10 @@ usage() {
     cat <<'EOF'
 Uso: ./install.sh [--konsole] [--no-apply]
 
-Instala el esquema de colores «Tokyo Night» (derivado de Breeze Dark)
+Instala el esquema de colores «Breeze-TokyoNight» (derivado de Breeze Dark)
 para_apps Qt/Plasma y GTK, y el esquema de Konsole.
 
-  --konsole    Además fija TokyoNight en el perfil por defecto de
+  --konsole    Además fija Breeze-TokyoNight en el perfil por defecto de
                Konsole ([Appearance] ColorScheme, con copia de
                seguridad), igual que hacerlo desde la GUI. Sin esta
                opción el archivo se instala, pero debes elegirlo en
@@ -50,16 +50,16 @@ for f in "${SCHEME_SRC}" "${KONSOLE_SRC}"; do
 done
 
 mkdir -p "${SCHEME_DST_DIR}" "${KONSOLE_DST_DIR}"
-cp -a "${SCHEME_SRC}" "${SCHEME_DST_DIR}/TokyoNight.colors"
-cp -a "${KONSOLE_SRC}" "${KONSOLE_DST_DIR}/TokyoNight.colorscheme"
+cp -a "${SCHEME_SRC}" "${SCHEME_DST_DIR}/Breeze-TokyoNight.colors"
+cp -a "${KONSOLE_SRC}" "${KONSOLE_DST_DIR}/Breeze-TokyoNight.colorscheme"
 echo "Instalados:"
-echo "  ${SCHEME_DST_DIR}/TokyoNight.colors"
-echo "  ${KONSOLE_DST_DIR}/TokyoNight.colorscheme"
+echo "  ${SCHEME_DST_DIR}/Breeze-TokyoNight.colors"
+echo "  ${KONSOLE_DST_DIR}/Breeze-TokyoNight.colorscheme"
 
 if [[ "${APPLY}" -eq 1 ]]; then
     if command -v plasma-apply-colorscheme >/dev/null 2>&1; then
-        plasma-apply-colorscheme TokyoNight
-        echo "Esquema «Tokyo Night» aplicado a la sesión."
+        plasma-apply-colorscheme Breeze-TokyoNight
+        echo "Esquema «Breeze-TokyoNight» aplicado a la sesión."
         echo "Las apps GTK con tema Breeze se actualizan solas vía"
         echo "colors.css de gtk-3.0 (colorreload-gtk-module)."
     else
@@ -74,7 +74,8 @@ if [[ "${KONSOLE}" -eq 1 ]]; then
     # konsolerc es solo un respaldo heredado y no surte efecto si el
     # perfil resuelve el suyo. Se limpia si quedó de una versión anterior.
     if command -v kreadconfig6 >/dev/null 2>&1 && command -v kwriteconfig6 >/dev/null 2>&1; then
-        if [[ "$(kreadconfig6 --file konsolerc --group UiSettings --key ColorScheme 2>/dev/null || true)" == "TokyoNight" ]]; then
+        LEGACY_UI="$(kreadconfig6 --file konsolerc --group UiSettings --key ColorScheme 2>/dev/null || true)"
+        if [[ "${LEGACY_UI}" == "TokyoNight" || "${LEGACY_UI}" == "Breeze-TokyoNight" ]]; then
             kwriteconfig6 --file konsolerc --group UiSettings --key ColorScheme --delete
             echo "Konsole: eliminada la clave heredada UiSettings/ColorScheme de konsolerc."
         fi
@@ -86,17 +87,17 @@ if [[ "${KONSOLE}" -eq 1 ]]; then
     PROFILE_FILE="${KONSOLE_DST_DIR}/${PROFILE_NAME}"
     if [[ -z "${PROFILE_NAME}" || ! -f "${PROFILE_FILE}" ]]; then
         echo "Aviso: no se encontró el perfil por defecto de Konsole (${PROFILE_FILE:-sin DefaultProfile});"
-        echo "elige Tokyo Night en Preferencias del perfil > Apariencia."
+        echo "elige Breeze-TokyoNight en Preferencias del perfil > Apariencia."
     elif ! command -v kwriteconfig6 >/dev/null 2>&1; then
-        echo "Aviso: no se encontró kwriteconfig6; elige Tokyo Night en el perfil de Konsole."
+        echo "Aviso: no se encontró kwriteconfig6; elige Breeze-TokyoNight en el perfil de Konsole."
     else
         CURRENT="$(kreadconfig6 --file "${PROFILE_FILE}" --group Appearance --key ColorScheme 2>/dev/null || true)"
-        if [[ "${CURRENT}" != "TokyoNight" && ! -f "${PROFILE_FILE}.bak-breeze-tokyonight" ]]; then
+        if [[ "${CURRENT}" != "Breeze-TokyoNight" && ! -f "${PROFILE_FILE}.bak-breeze-tokyonight" ]]; then
             cp -a "${PROFILE_FILE}" "${PROFILE_FILE}.bak-breeze-tokyonight"
             echo "Copia de seguridad: ${PROFILE_FILE}.bak-breeze-tokyonight"
         fi
-        kwriteconfig6 --file "${PROFILE_FILE}" --group Appearance --key ColorScheme TokyoNight
-        echo "Konsole: perfil ${PROFILE_NAME} fijado a TokyoNight (las pestañas ya abiertas no se actualizan)."
+        kwriteconfig6 --file "${PROFILE_FILE}" --group Appearance --key ColorScheme Breeze-TokyoNight
+        echo "Konsole: perfil ${PROFILE_NAME} fijado a Breeze-TokyoNight (las pestañas ya abiertas no se actualizan)."
     fi
 fi
 

@@ -144,9 +144,9 @@ ForegroundPositive=158,206,106
 ForegroundVisited=187,154,247
 
 [General]
-ColorScheme=TokyoNight
-Name=Tokyo Night
-Name[es]=Tokyo Night
+ColorScheme=Breeze-TokyoNight
+Name=Breeze-TokyoNight
+Name[es]=Breeze-TokyoNight
 shadeSortColumn=true
 
 [KDE]
